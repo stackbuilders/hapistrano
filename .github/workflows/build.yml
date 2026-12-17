@@ -35,30 +35,18 @@ jobs:
         with:
           name: devenv
       - name: Install devenv
-        run: nix profile install nixpkgs#devenv 
-      - name: Setup cache for `~/.stack`
+        run: nix profile install nixpkgs#devenv
+      - name: Setup cache for aihc
         uses: actions/cache@v4
         with:
-          path: ~/.stack
-          key: ${{ runner.os }}-stack-global-${{ hashFiles('stack.yaml') }}-${{ hashFiles('hapistrano.cabal') }}
+          path: ~/.cache/aihc
+          key: ${{ runner.os }}-aihc-${{ hashFiles('nix/aihc.nix') }}-${{ hashFiles('hapistrano.cabal') }}
           restore-keys: |
-            ${{ runner.os }}-stack-global-${{ hashFiles('stack.yaml') }}-
-            ${{ runner.os }}-stack-global-
-      - name: Install dependencies
-        run: devenv shell -- stack build --only-dependencies --test
-      - name: Setup cache for `.stack-work`
-        uses: actions/cache@v4
-        with:
-          path: .stack-work
-          key: ${{ runner.os }}-stack-work-${{ hashFiles('stack.yaml') }}-${{ hashFiles('hapistrano.cabal') }}-${{ hashFiles('**/*.hs') }}
-          restore-keys: |
-            ${{ runner.os }}-stack-work-${{ hashFiles('stack.yaml') }}-${{ hashFiles('hapistrano.cabal') }}-
-            ${{ runner.os }}-stack-work-${{ hashFiles('stack.yaml') }}-
-            ${{ runner.os }}-stack-work-
+            ${{ runner.os }}-aihc-${{ hashFiles('nix/aihc.nix') }}-
       - name: Compile code
-        run: devenv shell -- stack build --test --no-run-tests
+        run: devenv shell -- aihc build . --output .aihc-target/bin
       - name: Run tests
-        run: devenv shell -- stack test
+        run: devenv shell -- aihc test .
 
   nix-build:
     strategy:

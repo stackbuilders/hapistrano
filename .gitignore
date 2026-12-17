@@ -31,3 +31,9 @@ devenv.local.nix
 
 # pre-commit
 .pre-commit-config.yaml
+
+# aihc
+.aihc-target/
+.aihc-autogen/
+# aihc rewrites this per command and per platform, so it is not committed.
+aihc.lock

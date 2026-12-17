@@ -253,45 +253,35 @@ Check the documentation [here](.github/workflows/README.md)
 
 ### Requirements
 
-- Install [Zsh](https://www.zsh.org/)
-- Use [GHCup][ghcup] to install:
-  - GHC 8.10.x or 9.0.x (it is recommended to try both for backward
-    compatibility)
-  - Cabal 3.x
+Hapistrano is built with [AIHC](https://aihc.app/), a Haskell compiler that
+reads the `.cabal` file directly (no Stack or Cabal needed). The project's
+[devenv](https://devenv.sh/) shell provides the pinned `aihc` release
+(see `nix/aihc.nix`), Git and Zsh:
 
-Alternatively, install only Nix following the instructions detailed
-[here](docs/NIX.md).
+- Install [Nix](https://nixos.org/download/) and [devenv](https://devenv.sh/getting-started/)
+- On macOS, install the Xcode Command Line Tools (`aihc` uses `clang` to link)
+
+AIHC releases support macOS on Apple silicon and Linux on x86-64 only.
 
 ### Getting Started
 
-Update package index:
+Enter the development shell (or use `direnv allow`):
 
 ```sh
-cabal update
+devenv shell
 ```
 
-Enable tests:
+Compile the project (the first build installs AIHC's core libraries and
+takes a few minutes):
 
 ```sh
-cabal configure --enable-tests
-```
-
-Install project dependencies:
-
-```sh
-cabal build --only-dependencies
-```
-
-Compile the project:
-
-```sh
-cabal build
+aihc build . --output .aihc-target/bin
 ```
 
 Run tests:
 
 ```sh
-cabal test
+aihc test .
 ```
 
 ## Enable/disable maintenance mode
@@ -390,4 +380,3 @@ Do you want to contribute to this project? Please take a look at our [contributi
 <img src="https://cdn.stackbuilders.com/media/images/Sb-supports.original.png" alt="Stack Builders" width="50%"></img>
 [Check out our libraries](https://github.com/stackbuilders/) | [Join our team](https://www.stackbuilders.com/join-us/)
 
-[ghcup]: https://www.haskell.org/ghcup/
