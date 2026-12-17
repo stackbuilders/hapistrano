@@ -40,13 +40,17 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/aihc
-          key: ${{ runner.os }}-aihc-${{ hashFiles('nix/aihc.nix') }}-${{ hashFiles('hapistrano.cabal') }}
+          # The store keeps artifacts per optimization level, so the level
+          # (-O0, used by both steps below) is part of the key.
+          key: ${{ runner.os }}-aihc-O0-${{ hashFiles('nix/aihc.nix') }}-${{ hashFiles('hapistrano.cabal') }}
           restore-keys: |
-            ${{ runner.os }}-aihc-${{ hashFiles('nix/aihc.nix') }}-
+            ${{ runner.os }}-aihc-O0-${{ hashFiles('nix/aihc.nix') }}-
+      # `aihc build` defaults to -O0 but `aihc test` to -O1; pass -O0 to both
+      # so they share the compiled dependencies (and -O0 compiles fastest).
       - name: Compile code
-        run: devenv shell -- aihc build . --output .aihc-target/bin
+        run: devenv shell -- aihc build . -O0 --output .aihc-target/bin
       - name: Run tests
-        run: devenv shell -- aihc test .
+        run: devenv shell -- aihc test . -O0
 
   nix-build:
     strategy:
