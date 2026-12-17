@@ -1,3 +1,7 @@
+# NOTE: Development and CI build with aihc (see `devenv.nix` and `nix/aihc.nix`).
+# This file is kept only for the GHC-based Nix package (`flake.nix`, via
+# stacklock2nix).
+#
 # After upgrading the resolver, make sure that the GHC version specified in the
 # `./nix/overlay.nix` file under the `baseHaskellPkgSet` field matches the
 # compiler version provided by the resolver.
